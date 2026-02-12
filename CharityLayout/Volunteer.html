@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: #ffffff;
+}
+
+/* Header */
+.main-header {
+  width: 100%;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.header-container {
+  max-width: 1400px;   /* was 1200px */
+  margin: auto;
+  padding: 16px 40px; /* more space on edges */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  width: 32px;      /* adjust as needed */
+  height: auto;
+  object-fit: contain;
+}
+
+.logo-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111;
+}
+
+
+/* Navigation */
+.nav-menu {
+  display: flex;
+  gap: 28px;
+  margin-left: 300px;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: #111;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.nav-menu a:hover {
+  color: #1f3c88;
+}
+
+/* Donate Button */
+.donate-btn a {
+  background: #1F3D8A;
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s ease;
+  font-size: 20px;
+
+}
+
+.donate-btn a:hover {
+  background: #162e66;
+}
+/* 
+HERO IMAGE */
+.hero-volunteer {
+  width: 90%;
+  height: 700px;
+  background-image: url("Volunteer1.jpg"); /* replace with your image path */
+  background-size: cover;
+  /* background-position: center; */
+  background-position: top center;
+  border-radius: 12px;
+  margin: 30px auto;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dark overlay for readability */
+.hero-volunteer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: none;
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.hero-overlay h1 {
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.hero-overlay p {
+  font-size: 17px;
+  max-width: 650px;
+  margin-bottom: 22px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.hero-btn {
+  background-color: #1e40af;
+  color: #ffffff;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* INTRODUCTION */
+.volunteer-section {
+  background: #ffffff;
+  padding: 70px 0;
+}
+
+.volunteer-container {
+  width: 90%;
+  margin: auto;
+}
+
+.volunteer-container h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 12px;
+}
+
+.volunteer-container p {
+  font-size: 20px;
+  color: #000;
+  line-height: 1.7;
+  margin-bottom: 40px;
+}
+
+.volunteer-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+/* WAYS YOU CAN HELP */
+/* WAYS YOU CAN HELP */
+.help-section {
+  width: 90%;
+  margin: 60px auto;
+}
+
+.help-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 24px;
+}
+
+.help-cards {
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+}
+
+.help-card {
+  flex: 1;
+  background: #fff;
+  border: 1.8px solid;
+  border-radius: 10px;
+  padding: 26px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.help-card i {
+  font-size: 22px;
+}
+
+.help-card span {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Hover effect */
+.help-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* Color Variants */
+.help-card.blue {
+  border-color: #1f3c88;
+  color: #1f3c88;
+}
+
+.help-card.green {
+  border-color: #2e7d32;
+  color: #2e7d32;
+}
+
+.help-card.orange {
+  border-color: #fb8c00;
+  color: #fb8c00;
+}
+
+.help-card.purple {
+  border-color: #9c27b0;
+  color: #9c27b0;
+}
+
+.help-card.sky {
+  border-color: #2196f3;
+  color: #2196f3;
+}
+/* VOLUNTEER FORM */
+/* JOIN VOLUNTEER FORM */
+.volunteer-form-section {
+  width: 90%;
+  margin: 80px auto;
+}
+
+.volunteer-form-container h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 30px;
+}
+
+.volunteer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Inputs */
+.volunteer-form input {
+  width: 100%;
+  padding: 16px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #f3f4f6;
+  font-size: 15px;
+  color: #111;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+
+.volunteer-form input::placeholder {
+  color: #667085;
+}
+
+/* Custom select-like fields */
+.select-field {
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 8px;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  color: #111;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.select-field i {
+  color: #667085;
+  font-size: 14px;
+}
+
+/* Button */
+.volunteer-submit {
+  margin: 25px auto 10px;
+  background: #1f3d8a;
+  color: #fff;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(31, 60, 136, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.volunteer-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(31, 60, 136, 0.45);
+}
+
+/* Note */
+.form-note {
+  text-align: center;
+  font-size: 18px;
+  color: #667085;
+  margin-top: 10px;
+}
+
+/* FOOTER */
+.footer {
+  background: #e3e6ea;
+  padding: 40px 20px 30px;
+  text-align: center;
+  color: #667085;
+}
+
+/* Top links */
+.footer-links {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto 25px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: #8f9bb3;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.footer-links a:hover {
+  color: #111;
+}
+
+/* Social icons */
+.footer-socials {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.footer-socials a {
+  color: #667085;
+  font-size: 20px;
+}
+
+.footer-socials a:hover {
+  color: #111;
+}
+
+/* Copyright */
+.footer-copy {
+  font-size: 18px;
+  color: #8f9bb3;
+}
+/* =================================
+   TABLET VIEW (max-width: 992px)
+================================= */
+@media (max-width: 992px) {
+
+  .nav-menu {
+    margin-left: 0;
+    gap: 18px;
+  }
+
+  .nav-menu a {
+    font-size: 18px;
+  }
+
+  .hero-volunteer {
+    height: 550px;
+  }
+
+  .hero-overlay h1 {
+    font-size: 32px;
+  }
+
+  .help-cards {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .help-card {
+    flex: 1 1 45%;
+  }
+}
+
+
+/* =================================
+   MOBILE VIEW (max-width: 768px)
+================================= */
+@media (max-width: 768px) {
+
+  /* Header */
+  .header-container {
+    flex-direction: column;
+    gap: 15px;
+    padding: 16px 20px;
+  }
+
+  .nav-menu {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-left: 0;
+  }
+
+  .nav-menu a {
+    font-size: 16px;
+  }
+
+  .donate-btn a {
+    font-size: 16px;
+    padding: 8px 16px;
+  }
+
+  /* Hero Section */
+  .hero-volunteer {
+    height: 450px;
+  }
+
+  .hero-overlay h1 {
+    font-size: 24px;
+  }
+
+  .hero-overlay p {
+    font-size: 14px;
+  }
+
+  .hero-btn {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+
+  /* Introduction */
+  .volunteer-container h2 {
+    font-size: 24px;
+  }
+
+  .volunteer-container p {
+    font-size: 16px;
+  }
+
+  /* Help Cards */
+  .help-cards {
+    flex-direction: column;
+  }
+
+  .help-card {
+    width: 100%;
+  }
+
+  /* Form */
+  .volunteer-form-container h2 {
+    font-size: 22px;
+  }
+
+  .volunteer-submit {
+    width: 100%;
+  }
+
+  .form-note {
+    font-size: 14px;
+  }
+
+  /* Footer */
+  .footer-links {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-copy {
+    font-size: 14px;
+  }
+}
+
+
+/* =================================
+   SMALL MOBILE (max-width: 480px)
+================================= */
+@media (max-width: 480px) {
+
+  .hero-volunteer {
+    height: 380px;
+  }
+
+  .hero-overlay h1 {
+    font-size: 20px;
+  }
+
+  .hero-overlay p {
+    font-size: 13px;
+  }
+
+  .help-title {
+    font-size: 20px;
+  }
+
+  .volunteer-form-section {
+    margin: 50px auto;
+  }
+
+  .volunteer-form input,
+  .select-field {
+    padding: 14px;
+    font-size: 14px;
+  }
+
+}
+
+</style>
+
+</head>
+<body>
+    <header class="main-header">
+  <div class="header-container">
+
+    <!-- Logo -->
+    <div class="logo">
+     <img src="logo.png" alt="HopeHands Foundation Logo" class="logo-img">
+    <span class="logo-text">HopeHands Foundation</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-menu">
+      <a href="Homepage.html">Home</a>
+      <a href="Aboutus.html">About Us</a>
+      <a href="Causes.html">Causes</a>
+      <a href="Donatenow.html">Donate</a>
+      <a href="Getintouch.html">Contact</a>
+    </nav>
+
+    <!-- Donate Button -->
+    <div class="donate-btn">
+      <a href="Donatenow.html">Donate Now</a>
+    </div>
+
+  </div>
+</header>
+
+<!-- HERO IMAGE -->
+ <!-- Hero Section -->
+<section class="hero-volunteer">
+  <div class="hero-overlay">
+    <h1>Be the Change. Become a Volunteer.</h1>
+    <p>
+      Your time, skills, and compassion can bring real change to lives that need support.
+    </p>
+    <button class="hero-btn">Join as a Volunteer</button>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+ <section class="volunteer-section">
+  <div class="volunteer-container">
+    <h2>Volunteer Program Introduction</h2>
+    <p>
+      At HopeHands Foundation, volunteers are the heart of everything we do.
+      Whether you have time, skills, or simply a kind heart, your contribution
+      can help us reach more lives and create lasting impact.
+    </p>
+
+    <div class="volunteer-image">
+      <img src="Volunteer2.jpg" alt="Volunteer Program">
+    </div>
+  </div>
+</section>
+
+<section class="help-section">
+  <h2 class="help-title">Ways You Can Help</h2>
+
+  <div class="help-cards">
+    <div class="help-card blue">
+      <i class="fas fa-graduation-cap"></i>
+      <span>Education<br>Support</span>
+    </div>
+
+    <div class="help-card green">
+      <i class="fas fa-stethoscope"></i>
+      <span>Medical<br>Assistance</span>
+    </div>
+
+    <div class="help-card orange">
+      <i class="fas fa-truck"></i>
+      <span>Food<br>Distribution</span>
+    </div>
+
+    <div class="help-card purple">
+      <i class="fas fa-calendar-check"></i>
+      <span>Event<br>Coordination</span>
+    </div>
+
+    <div class="help-card sky">
+      <i class="fas fa-globe"></i>
+      <span>Online /<br>Remote Volunteering</span>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTEER FORM -->
+ <section class="volunteer-form-section">
+  <div class="volunteer-form-container">
+    <h2>Join Our Volunteer Community</h2>
+
+    <form class="volunteer-form">
+      <input type="text"  id="fullName" placeholder="Full Name" />
+      <input type="email" id="email" placeholder="Email Address" />
+      <input type="tel" id="phone" placeholder="Phone Number" />
+
+      <div class="select-field" id="interest">
+        <span>Area of Interest</span>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+
+      <div class="select-field" id="availability">
+        <span>Availability</span>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+
+      <button type="submit" class="volunteer-submit" id="volunteerBtn">
+        Become a Volunteer
+      </button>
+
+      <p class="form-note">
+        We respect your time and privacy. Our team will contact you soon.
+      </p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+ <footer class="footer">
+  <div class="footer-links">
+    <a href="#">About Us</a>
+    <a href="#">Our Programs</a>
+    <a href="#">Volunteer</a>
+    <a href="#">Donate</a>
+    <a href="#">Contact</a>
+  </div>
+
+  <div class="footer-socials">
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+  </div>
+
+  <p class="footer-copy">
+    © 2024 HopeHands Foundation. All rights reserved.
+  </p>
+</footer>
+
+<script>
+  // Auto-fill data (comes ONLY from JS)
+  const autoFillData = {
+    fullName: "GAYATHIRI S",
+    email: "gayu@123gmail.com",
+    phone: "9360465756",
+    interest: "Health care for Children",
+    availability: "Weekends"
+  };
+
+  const fullNameInput = document.getElementById("fullName");
+  const emailInput = document.getElementById("email");
+  const phoneInput = document.getElementById("phone");
+  const interestField = document.getElementById("interest");
+  const availabilityField = document.getElementById("availability");
+  const volunteerBtn = document.getElementById("volunteerBtn");
+
+  // Auto-fill on focus
+  fullNameInput.addEventListener("focus", () => {
+    fullNameInput.value = autoFillData.fullName;
+  });
+
+  emailInput.addEventListener("focus", () => {
+    emailInput.value = autoFillData.email;
+  });
+
+  phoneInput.addEventListener("focus", () => {
+    phoneInput.value = autoFillData.phone;
+  });
+
+  interestField.addEventListener("click", () => {
+    interestField.querySelector("span").innerText = autoFillData.interest;
+  });
+
+  availabilityField.addEventListener("click", () => {
+    availabilityField.querySelector("span").innerText = autoFillData.availability;
+  });
+
+  // Button click ONLY after form is filled
+  volunteerBtn.addEventListener("click", function (e) {
+    e.preventDefault();
+
+    const fullName = fullNameInput.value.trim();
+    const email = emailInput.value.trim();
+    const phone = phoneInput.value.trim();
+    const interest = interestField.querySelector("span").innerText;
+    const availability = availabilityField.querySelector("span").innerText;
+
+    if (
+      fullName === "" ||
+      email === "" ||
+      phone === "" ||
+      interest === "Area of Interest" ||
+      availability === "Availability"
+    ) {
+      alert("Please fill all the fields before becoming a volunteer.");
+      return;
+    }
+
+    // Success state
+    this.innerText = "You’re Added to Our Team";
+    this.disabled = true;
+    this.style.backgroundColor = "#1f3d8a";
+    this.style.boxShadow = "0 4px 12px rgba(22, 163, 74, 0.4)";
+    this.style.cursor = "default";
+  });
+</script>
+</body>
+</html>
